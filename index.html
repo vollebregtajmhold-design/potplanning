@@ -13,6 +13,9 @@
 <!-- De instellingen per klant staan in het aparte bestand klant.js (naast dit bestand). index.html is voor iedereen hetzelfde. -->
 <script src="klant.js"></script>
 <script>
+/* bestandsnamen veilig maken: met een teken als ™ in de naam slaat Chrome het bestand op als "download" (zonder .xlsx) */
+(()=>{try{const d=Object.getOwnPropertyDescriptor(HTMLAnchorElement.prototype,"download");if(d&&d.set)Object.defineProperty(HTMLAnchorElement.prototype,"download",{...d,set(v){d.set.call(this,String(v).replace(/[™®©]/g,"").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim())}})}catch(e){}})();
+
 /* Geen klant.js gevonden? Dan alleen werken met een json-bestand op de computer. */
 const KLANT=Object.assign({appNaam:"Potplanten Planning",code:"klant",leverancier:"Vollebregt",firebase:{apiKey:"VUL_IN"}},window.KLANT||{});
 if(!window.KLANT)console.warn("klant.js niet gevonden: de app werkt zonder online database.");
@@ -1099,7 +1102,7 @@ tr:hover .ovmail{opacity:1}@media (hover:none),(max-width:700px){.ovmail{display
 
 <script>
 "use strict";
-const VERSIE="57.9";
+const VERSIE="58.0";
 const VERSIE_DATUM="03-11-2026";
 /* ---------- Basis ---------- */
 const PALET=["#2d6a4f","#1B5EBE","#E8007D","#c77d1a","#7a4fa0","#0f8b8d","#5b6b2f","#3d5a80","#a0522d","#7AB648"];
