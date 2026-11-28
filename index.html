@@ -1099,7 +1099,7 @@ tr:hover .ovmail{opacity:1}@media (hover:none),(max-width:700px){.ovmail{display
 
 <script>
 "use strict";
-const VERSIE="57.7";
+const VERSIE="57.9";
 const VERSIE_DATUM="03-11-2026";
 /* ---------- Basis ---------- */
 const PALET=["#2d6a4f","#1B5EBE","#E8007D","#c77d1a","#7a4fa0","#0f8b8d","#5b6b2f","#3d5a80","#a0522d","#7AB648"];
@@ -3307,7 +3307,7 @@ function toonOppot(){
   let h="";
   {const ob=document.getElementById("ovBalk");ob.hidden=false;ob.innerHTML=`<span class="ovtitel">Inkoop / opzetten</span>
     <span class="oppjaar"><button class="btn licht klein" onclick="inkStap(-1)" title="Half jaar terug">◀</button><b title="${inkHalf?"week 27 van "+planJaar+" t/m week 26 van "+(planJaar+1):"heel "+planJaar}">${inkLabel()}</b><button class="btn licht klein" onclick="inkStap(1)" title="Half jaar verder">▶</button></span>
-    <span style="flex:1"></span><button class="ovk inkcsv" onclick="logboek()" title="Wie heeft wanneer een aantal in Inkoop veranderd">📜 Logboek</button><button class="trkKnop" onclick="terugReken()" title="Vul in wat u in een afleverweek wilt hebben: de app rekent de opzetweek en het aantal uit">🧮 Terugrekenen</button><button class="ovk inkcsv" onclick="legeRuimte()" title="Hoeveel planten passen er per opzetweek nog bij (zonder dat de kas te vol wordt)">🪴 Lege ruimte</button>${opt("kosten")?`<button class="ovk inkcsv kostknop" onclick="toonKostVerdeling()" title="Welk deel van de kosten hoort bij welke teelt en bij de vaste bezetting">📊 Kostenverdeling</button>`:""}<button class="ovk inkcsv" onclick="inkoopCsv()" title="Inkoop van ${planJaar} als Excel-bestand (CSV): alle teelten en soorten, per week">⬇ Excel</button>`}
+    <span style="flex:1"></span><button class="ovk inkcsv" onclick="logboek()" title="Wie heeft wanneer een aantal in Inkoop veranderd">📜 Logboek</button><button class="trkKnop" onclick="terugReken()" title="Vul in wat u in een afleverweek wilt hebben: de app rekent de opzetweek en het aantal uit">🧮 Terugrekenen</button><button class="ovk inkcsv" onclick="opzetVergelijk()" title="Opzetplan van twee jaren vergelijken, per teelt">📊 Opzet vergelijken</button><button class="ovk inkcsv" onclick="legeRuimte()" title="Hoeveel planten passen er per opzetweek nog bij (zonder dat de kas te vol wordt)">🪴 Lege ruimte</button>${opt("kosten")?`<button class="ovk inkcsv kostknop" onclick="toonKostVerdeling()" title="Welk deel van de kosten hoort bij welke teelt en bij de vaste bezetting">📊 Kostenverdeling</button>`:""}<button class="ovk inkcsv" onclick="inkoopCsv()" title="Inkoop van ${planJaar} als Excel-bestand (CSV): alle teelten en soorten, per week">⬇ Excel</button>`}
   if(!data.teeltduren.length){$("#inhoud").innerHTML=h+`<div class="leeg">Nog geen teelten. Maak ze eerst aan bij <b>Stamdata → Teelt</b>, of <button class="btn" onclick="openPlak()">📋 Plak een bestellijst</button></div>`;return}
   if(!data.teeltduren.some(t=>t.id===oppotKeuze))oppotKeuze=data.teeltduren[0].id; /* "Alle teelten" is weg */
   h+=`<div class="tchips">${data.teeltduren.map(t=>{const TJ={},n=C.reduce((x,k)=>x+(+((TJ[k.j]=TJ[k.j]||aantalRij(t,k.j))[k.w])||0),0);return`<button type="button" class="tchip ${t.id===oppotKeuze?"aan":""}" onclick="oppotKeuze='${t.id}';render()" oncontextmenu="naarTeeltId('${t.id}');return false" title="Klik: inkoop van deze teelt · Rechtermuisknop: teelt bewerken"><b>${esc(teeltNaamKort(t))}</b><small>${getal(n)}</small></button>`}).join("")}
@@ -4527,7 +4527,7 @@ async function soortAlles(k,rid){srtMenuDicht();const[pr,so]=String(k).split(" �
   /* foto ook naar links, naast de notitie: dan past alles zonder scrollen */
   let foto="";info=info.replace(/<div class="srtfoto"[^>]*><\/div>/,m=>{foto=m;return""});
   toonPop(esc(so||k),`<div class="srtalles"><div class="srtA"><div class="srtkop">Afleverplanning <span class="status">· plan, gereserveerd, nog beschikbaar</span></div>${afl}
-      ${srBlok(k,r&&r.id)}<p class="status" style="font-size:12px;margin:6px 0 0">Of klik op een week voor alle reserveringen van die week.</p>${r&&!kijker&&!KLANT.code?`<button class="btn klein" style="margin-top:8px" onclick="am=null;aanbMailPop('${r.id}')">✉ Aanbieding mailen</button>`:""}${rechts||foto?`<div class="srtonder">${foto}${rechts}</div>`:""}</div>
+      <p class="status" style="font-size:12px;margin:6px 0 0">Klik op een week om te reserveren.</p>${r&&!kijker&&!KLANT.code?`<button class="btn klein" style="margin-top:8px" onclick="am=null;aanbMailPop('${r.id}')">✉ Aanbieding mailen</button>`:""}${rechts||foto?`<div class="srtonder">${foto}${rechts}</div>`:""}</div>
     <div class="srtB"><div class="srtkop">Soortgegevens</div>${info}</div></div>`);
   const m=document.querySelector("#mobPop .mpop");if(m){m.style.maxWidth="96vw";m.style.width="1320px"}try{fotoVul()}catch(e){}}
 function soortMenuId(e,id){const r=data.rassen.find(x=>x.id===id);if(!r)return;const t=data.teeltduren.find(x=>x.id===r.teeltId)||{};
